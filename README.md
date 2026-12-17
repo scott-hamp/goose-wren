@@ -14,8 +14,8 @@ import wren from "scott-hamp/goose-wren@v0.1";
 fn run_calc(vm: u64) {
 
     var source: u8[>..] = [];
-    guard read_file("assets/calc.wren", source) else {
-        abort("Cannot read 'assets/calc.wren'");
+    guard read_file("examples/assets/calc.wren", source) else {
+        abort("Cannot read 'examples/assets/calc.wren'");
     }
 
     let result = wren::interpret(vm, "calc", source);
