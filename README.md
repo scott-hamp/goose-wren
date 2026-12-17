@@ -2,7 +2,7 @@
 
 A library for the [Goose programming language](https://github.com/aardappel/goose) to make use of the [Wren scripting language](https://wren.io/).
 
-The library can interpret and call methods in Wren scripts.
+The library can interpret Wren scripts and call methods in classes.
 
 A simple example:
 
