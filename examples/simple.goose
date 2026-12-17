@@ -4,11 +4,15 @@ import wren from "..";
 // Call a Wren method from Goose: Calc.add(2, 3) in "assets/calc.wren".
 fn run_calc(vm: u64) {
 
+    // Read the script's text
+
     var source: u8[>..] = [];
     guard read_file("assets/calc.wren", source) else {
         abort("Cannot read 'assets/calc.wren'");
     }
 
+    // Interpret the script
+    
     let result = wren::interpret(vm, "calc", source);
 
     // Errors are reported through the shim's buffer, not to stderr
@@ -19,23 +23,33 @@ fn run_calc(vm: u64) {
         abort(errors);
     }
 
+    // Print the output from the script
+
     var out: u8[>..] = [];
     wren::take_output(vm, out);
     if out.len > 0 { print(out); }
 
+    // Make a call handle to call Calc.add
+
     let add = wren::make_call_handle(vm, "add(_,_)");
     wren::ensure_slots(vm, 3);                       // receiver + two arguments
+    
+    // Set the params to call with
+
     guard wren::get_variable(vm, "calc", "Calc", 0) else { 
         abort("The class 'Calc' does not exist in the script.");
     }
     wren::set_slot_double(vm, 1, 2.0);
     wren::set_slot_double(vm, 2, 3.0);
 
+    // Call Calc.add
+
     let ok = wren::call(vm, add);
     guard ok == wren::RESULT_SUCCESS else { abort("Calc.add failed."); }
     print("Calc.add(2, 3) = ", wren::slot_double(vm, 0));
 
     // Handles must be released before the VM is freed
+
     wren::release_handle(vm, add);
 
 }
