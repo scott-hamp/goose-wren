@@ -1,0 +1,15 @@
+c_sources = [
+    "src/wren_goose.c",
+    "src/wren.c"
+];
+
+c_include = [
+    "src"
+];
+
+// Wren's optional `meta` and `random` modules. To drop them, set both to 0 and
+// delete the two src/optional entries from c_sources.
+c_defines = ["WREN_OPT_META=1", "WREN_OPT_RANDOM=1"];
+
+// Wren's number handling needs libm on Linux; macOS and Windows have it built in.
+c_libs_linux = ["m"];
