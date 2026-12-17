@@ -81,7 +81,7 @@ fn main() {
 
     // Call Calc.add in "assets/calc.wren"
 
-    print("Calling Calc.add(2, 3) in 'assets/calc.wren'...");
+    print("Calling Calc.add(2, 3) in 'examples/assets/calc.wren'...");
     run_calc(vm);
     
     // Free the VM
